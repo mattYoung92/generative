@@ -78,10 +78,11 @@ contract LuArtProvider is IAssetProvider, IERC165, Ownable {
     string memory svgPart;
     string memory tag;
     (svgPart, tag) = generateSVGPart(_assetId);
+    SVG.Element[] memory samples = new SVG.Element[](0);
     svgDocument = string(SVG.document(
       "0 0 1024 1024",
-      bytes(svgPart),
-      SVG.use(tag).svg()
+      SVG.list(samples).svg(),
+      bytes(svgPart)
     ));
   }
 }
