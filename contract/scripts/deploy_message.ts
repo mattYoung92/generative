@@ -21,12 +21,15 @@ async function main() {
   const factorySVGStore = await ethers.getContractFactory('MessageStoreV1');
 
   // const store = await factorySVGStore.deploy(addresses.londrina_solid.mainnet); // mainnet font.
-  console.log("1");
+  console.log("factorySVGStore.deploy");
   const store = await factorySVGStore.deploy(addresses.londrina_solid.goerli); // goerli font.
 
-  console.log("2");
+  console.log("wait");
+  await store.deployed();
+  console.log("ok");
+
   await store.register({ message: 'hello', color: '#000' });
-  console.log("2");
+  console.log("4");
   const res = await store.getSVG(0);
   // console.log(res);
 
@@ -34,10 +37,14 @@ async function main() {
   const factoryMessageProvider = await ethers.getContractFactory('MessageProvider2');
 
   // const provider = await factoryMessageProvider.deploy(store.address, addresses.alphabet.mainnet);
-  // const provider = await factoryMessageProvider.deploy(store.address, addresses.pnouns.mainnet);
+  // const provider = await factoryMessageProvider.deploy(store.address, addresses.paperNouns.goerli);
+  const provider = await factoryMessageProvider.deploy(store.address, addresses.pnouns.goerli);
+  console.log("wait");
+  await provider.deployed();
+  console.log("ok");
 
   // const provider = await factoryMessageProvider.deploy(store.address, addresses.splatter.mainnet);
-  const provider = await factoryMessageProvider.deploy(store.address, addresses.splatter.goerli);
+  // const provider = await factoryMessageProvider.deploy(store.address, addresses.splatter.goerli);
 
   // const provider = await factoryMessageProvider.deploy(store.address, addresses.snowArt.goerli); // go
   console.log("4");
@@ -46,6 +53,14 @@ async function main() {
   console.log("5");
   const factoryMessageToken = await ethers.getContractFactory('MessageToken');
   const token = await factoryMessageToken.deploy(provider.address, store.address);
+  console.log("wait");
+  await token.deployed();
+  console.log("ok");
+
+  console.log(`store      contract="${store.address}"`);
+
+  console.log(`provider      contract="${provider.address}"`);
+  console.log(`token      contract="${token.address}"`);
 
   console.log("6");
   // mint 0
@@ -87,10 +102,6 @@ async function main() {
   const testMessage = await store.test('This\nis\na\npen');
   console.log(testMessage);
   */
-  console.log(`store      contract="${store.address}"`);
-
-  console.log(`provider      contract="${provider.address}"`);
-  console.log(`token      contract="${token.address}"`);
 
   //console.log(res3);
 
