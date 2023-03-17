@@ -4,7 +4,7 @@ import { addresses } from '../../src/utils/addresses';
 
 async function main() {
   const factory = await ethers.getContractFactory('SimpleSVGToken');
-  const contract = await factory.deploy("aa", "AA");
+  const contract = await factory.deploy("SimpleSVGToken", "SVG");
   await contract.deployed();
   console.log(`      simple="${contract.address}"`);
   
